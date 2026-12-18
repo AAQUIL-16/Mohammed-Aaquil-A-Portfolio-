@@ -706,6 +706,262 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}body{padding:24px 24px 0;bac
 @media(max-width:1000px){.hero-card{flex-wrap:wrap}.hero-right{justify-content:flex-start}.hero-left{flex-basis:100%}.main-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.design-links{grid-template-columns:1fr}}
 @media(max-width:768px){body{padding:18px 14px 0}.site-nav{gap:12px}.nav-links{gap:12px}.nav-links a{font-size:.77rem}.main-grid{grid-template-columns:1fr}.hero-card{padding:22px;align-items:flex-start}.hero-left{align-items:flex-start;flex-direction:column}.profile-img{width:150px;height:180px}.hero-right{width:100%}.left-column,.skills-card,.design-card{padding:20px}.timeline-meta{justify-content:flex-start}.project-card{min-height:0}.project-tags{margin-top:0}.design-intro{align-items:flex-start}.design-icon{width:48px;height:48px}.location-contact{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* =========================
+   FINAL PORTFOLIO POLISH
+   Preserves the existing teal theme.
+========================== */
+
+/* Quote and navigation */
+.wordmark {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    letter-spacing: 0;
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+.wordmark strong {
+    font-weight: 800;
+    color: var(--accent-teal);
+}
+.nav-links { gap: 20px; }
+
+/* Keep the hero actions aligned and the resume prominent. */
+.hero-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 22px;
+}
+.hero-info h1 { font-size: clamp(1.65rem, 2.65vw, 2.4rem); }
+.hero-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.hero-right .btn-link {
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 0.79rem;
+    justify-content: center;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+.hero-right .resume-btn {
+    background: var(--accent-teal);
+    color: #fff;
+    border-color: var(--accent-teal);
+}
+.hero-right .resume-btn:hover {
+    background: #0b514a;
+    border-color: #0b514a;
+}
+
+/* PhotoEnhance AI: a normal-sized card in the existing grid. */
+.photoenhance-card .tech-subtitle {
+    color: var(--accent-teal);
+}
+.photoenhance-bottom {
+    margin-top: auto;
+    border-top: 1px solid var(--border-color);
+    padding-top: 13px;
+}
+.photoenhance-bottom .project-tags {
+    margin-top: 0;
+}
+.project-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+.project-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 13px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    color: var(--accent-teal);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1.35;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+.project-action:hover {
+    background: var(--accent-teal-light);
+    border-color: var(--accent-teal);
+}
+.project-action.primary-action {
+    background: var(--accent-teal);
+    border-color: var(--accent-teal);
+    color: #fff;
+}
+.project-action.primary-action:hover {
+    background: #0b514a;
+    border-color: #0b514a;
+}
+.project-action[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+/* Keep the original cards and polish responsive alignment. */
+.main-grid > * { min-width: 0; }
+.design-link > span:not(.design-index) { min-width: 0; }
+.design-link strong { overflow-wrap: anywhere; }
+.design-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) {
+    .hero-card { grid-template-columns: minmax(0, 1fr); }
+    .hero-right { justify-content: flex-start; }
+}
+@media (max-width: 1024px) {
+    .design-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+    .site-nav { flex-direction: column; align-items: flex-start; }
+    .hero-right { width: 100%; }
+    .main-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+    .design-links { grid-template-columns: minmax(0, 1fr); }
+    .hero-right .btn-link { padding: 9px 11px; }
+}
+
+
+/* =========================
+   PROJECT CARDS & QUOTE
+   Consistent teal portfolio refresh
+========================== */
+.wordmark {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.35em;
+    padding-left: 13px;
+    border-left: 3px solid var(--accent-teal);
+    font-size: clamp(0.88rem, 1.15vw, 1.03rem);
+    line-height: 1.65;
+    letter-spacing: -0.015em;
+    font-weight: 750;
+    font-style: italic;
+}
+.wordmark .quote-text { color: var(--text-primary); }
+.wordmark strong { color: var(--accent-teal); font-weight: 800; }
+.site-nav { padding: 5px 0; }
+.nav-links a { transition: color 0.2s ease; }
+.nav-links a:focus-visible { border-radius: 3px; }
+
+.projects-heading {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: 18px;
+}
+.projects-grid {
+    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+}
+.project-card {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: 23px;
+    border-radius: 18px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px rgba(21,62,50,0.035);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.project-card:hover, .project-card:focus-within {
+    border-color: #a3c8bd;
+    box-shadow: 0 12px 28px rgba(21,62,50,0.09);
+}
+.project-content { min-width: 0; }
+.project-card .card-top {
+    min-height: 0;
+    margin-bottom: 8px;
+    align-items: flex-start;
+}
+.project-title {
+    font-size: 1.13rem;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+}
+.project-card .badge-status {
+    border-radius: 6px;
+    margin-top: 2px;
+}
+.badge-paper { background: #eeeaf8; color: #5c408e; }
+.project-card .tech-subtitle {
+    color: var(--accent-teal);
+    line-height: 1.5;
+    font-size: 0.79rem;
+    margin-bottom: 12px;
+    min-height: 0;
+}
+.project-card .project-desc {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+.project-bottom {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+.project-bottom .project-tags {
+    margin: 0;
+    gap: 6px;
+}
+.project-bottom .project-tag {
+    background: var(--pill-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    padding: 4px 8px;
+    line-height: 1.35;
+}
+.project-bottom .project-actions {
+    min-height: 39px;
+    margin-top: 15px;
+    gap: 8px;
+}
+.project-action {
+    border-radius: 8px;
+    font-size: 0.78rem;
+    padding: 10px 14px;
+}
+.project-action[aria-disabled="true"] { opacity: 0.72; }
+.project-link-note {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+@media (max-width: 1024px) {
+    .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+    .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .project-card { padding: 20px; }
+    .wordmark { font-size: 0.88rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .project-card:hover, .project-card:focus-within { transform: none; }
+}
+
 </style>
 </head>
 <body>
@@ -714,8 +970,7 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}body{padding:24px 24px 0;bac
     <nav aria-label="Portfolio navigation" class="site-nav">
 
         <a class="wordmark" href="#top">
-            <span></span>
-            Small steps. Silent struggles.
+            <span class="quote-text">Small steps. Silent struggles.</span>
             <strong>Extraordinary dreams.</strong>
         </a>
 
@@ -736,7 +991,7 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}body{padding:24px 24px 0;bac
 <div class="hero-info">
 <h1>
                     Mohammed Aaquil <span>A</span>
-</h1><p class="hero-role">Software Engineering Student · Developer</p>
+</h1><p class="hero-role">Software Engineering Student · Full Stack Developer</p>
 <div class="location-contact">
 <span>
 <i class="fas fa-location-dot"></i>
@@ -754,6 +1009,11 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}body{padding:24px 24px 0;bac
 </div>
 </div>
 <div class="hero-right">
+<!-- Keep resume.pdf in the same folder as index.html. -->
+<a class="btn-link resume-btn" href="resume.pdf" download>
+    <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
+    Download Resume
+</a>
 <a class="btn-link" href="https://github.com/AAQUIL-16" rel="noopener noreferrer" target="_blank">
 <i class="fab fa-github"></i>
                 GitHub
@@ -778,10 +1038,10 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}body{padding:24px 24px 0;bac
                 ABOUT
             </div>
 <p class="about-text">
-                Software Engineering student at VIT Vellore with strong full-stack web and mobile application development experience, along with project exposure to IoT systems and database management. Passionate about building secure, scalable software solutions.
+                Software Engineering student at VIT Vellore with hands-on experience in full-stack development, mobile application development, artificial intelligence, computer vision, and IoT systems. Skilled in building secure, scalable, and user-centric applications, with practical experience in cloud deployment, database management, and browser-based AI inference. Actively involved in research and innovation through patent publications and IEEE research. Passionate about transforming real-world challenges into intelligent, reliable, and impactful technology solutions.
             </p>
 <div class="highlight-badge">
-                2 patents published/filed
+                8 patents published/filed
             </div>
 <!-- EDUCATION -->
 <div class="section-header" style="margin-top: 30px;">
@@ -867,7 +1127,7 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}body{padding:24px 24px 0;bac
 </div>
 <div class="res-box">
 <div class="res-num">
-                            3
+                            8
                         </div>
 <div class="res-text">
                             Patents Published
@@ -959,6 +1219,7 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}body{padding:24px 24px 0;bac
 <span class="pill">Node.js</span>
 <span class="pill">Express</span>
 <span class="pill">Rest APIs</span>
+<span class="pill">WebGPU</span>
 </div>
 </div>
 <!-- UI/UX Design:  -->
@@ -1004,6 +1265,10 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}body{padding:24px 24px 0;bac
 <span class="pill">Supervised Learning</span>
 <span class="pill">Unsupervised Learning</span>
 <span class="pill">CNN</span>
+<span class="pill">TensorFlow</span>
+<span class="pill">PyTorch</span>
+<span class="pill">ONNX Runtime</span>
+<span class="pill">Computer Vision</span>
 </div>
 </div>
 <!-- EMBEDDED / IOT -->
@@ -1026,6 +1291,8 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}body{padding:24px 24px 0;bac
 <span class="pill">AWS</span>
 <span class="pill">Microsoft Azure</span>
 <span class="pill">Azure Container Apps</span>
+<span class="pill">Cloudflare</span>
+<span class="pill">Supabase</span>
 </div>
 </div>
 <!-- DEVOPS -->
@@ -1126,267 +1393,275 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}body{padding:24px 24px 0;bac
         PROJECTS
     </div>
 <div class="projects-grid" id="projects">
-<!-- PROJECT 1: PGPilot -->
-<a class="project-link" href="https://pgpilot-finder.vercel.app" rel="noopener noreferrer" target="_blank">
-<div class="project-card">
-<div>
-<div class="card-top">
-<div class="project-title">
-                    PGPilot
-                </div>
-<span class="badge-status badge-public">
-                    LIVE
-                </span>
-</div>
-<div class="tech-subtitle">
-                React / Node.js • Full-Stack Web Application
+
+    <!-- PGPilot -->
+    <article class="project-card">
+        <div class="project-content">
+            <div class="card-top">
+                <h3 class="project-title">PGPilot</h3>
+                <span class="badge-status badge-public">LIVE</span>
             </div>
-<p class="project-desc">
-                A commute-aware PG discovery platform that finds
-                real accommodations using Google Places API.
-                Features explainable Smart Match ranking based on
-                travel time, distance, and ratings, with interactive
-                maps, advanced filters, PG comparison, and secure
-                user authentication.
-            </p>
-</div>
-<div class="project-tags">
-<span class="project-tag">React</span>
-<span class="project-tag">Node.js</span>
-<span class="project-tag">PostgreSQL</span>
-<span class="project-tag">Google Places API</span>
-</div>
-<span class="project-cta">Explore project ↗</span></div>
-</a>
-<!-- PROJECT 2 -->
-<a class="project-link" href="https://ieeexplore.ieee.org/document/11452518" rel="noopener noreferrer" target="_blank">
-<div class="project-card">
-<div>
-<div class="card-top">
-<div class="project-title">
-                            StudySpotVIT
-                        </div>
-<span class="badge-status badge-patent">
-                            PAPER
-                        </span>
-</div>
-<div class="tech-subtitle">
-                        Android / ESP32 • Published
-                    </div>
-<p class="project-desc">
-                        IoT-based smart library seat recommendation framework with real-time noise monitoring, Firebase sync, live availability maps, and automated reservation alerts.
-                    </p>
-</div>
-<div class="project-tags">
-<span class="project-tag">Android</span>
-<span class="project-tag">Java</span>
-<span class="project-tag">Firebase</span>
-<span class="project-tag">ESP32</span>
-</div>
-<span class="project-cta">Explore project ↗</span></div>
-</a>
-<!--Project 3 -->
-<a class="project-link" href="https://github.com/AAQUIL-16/Shuttle_Recommendation" rel="noopener noreferrer" target="_blank">
-<div class="project-card">
-<div>
-<div class="card-top">
-<div class="project-title">
-                    Intelligent Passenger-Centric Smart Shuttle
-                </div>
-<span class="badge-status badge-patent">PATENT</span>
-</div>
-<div class="tech-subtitle">
-                Flutter / ESP32 / GPS 
+            <div class="tech-subtitle">React / Node.js • Full-Stack Web Application</div>
+            <p class="project-desc">A commute-aware PG discovery platform that finds real accommodations using Google Places API. Features explainable Smart Match ranking based on travel time, distance, and ratings, with interactive maps, advanced filters, PG comparison, and secure user authentication.</p>
+        </div>
+        <div class="project-bottom">
+            <div class="project-tags">
+            <span class="project-tag">React</span>
+            <span class="project-tag">Node.js</span>
+            <span class="project-tag">PostgreSQL</span>
+            <span class="project-tag">Google Places API</span>
             </div>
-<p class="project-desc">
-                An intelligent IoT-based passenger-centric shuttle
-                recommendation system that combines real-time GPS
-                tracking, LSTM/GRU-based ETA prediction, and
-                hardware-free occupancy inference using vehicle
-                movement patterns. Features an Explainable
-                Prescriptive Arbitration (EPA) engine that evaluates
-                boarding probability, waiting time, and walking cost
-                to recommend whether passengers should Board, Wait,
-                or Walk, with real-time synchronization through
-                Firebase and a Flutter mobile application.
-            </p>
-</div>
-<div class="project-tags">
-<span class="project-tag">Flutter</span>
-<span class="project-tag">Dart</span>
-<span class="project-tag">ESP32</span>
-<span class="project-tag">GPS/GNSS</span>
-<span class="project-tag">Firebase</span>
-<span class="project-tag">LSTM / GRU</span>
-</div>
-<span class="project-cta">Explore project ↗</span></div>
-</a>
-<!-- Project 3-->
-<a class="project-link" href="https://github.com/AAQUIL-16/OralSense-AI" rel="noopener noreferrer" target="_blank">
-<div class="project-card">
-<div>
-<div class="card-top">
-<div class="project-title">
-                    OralSense AI
-                </div>
-<span class="badge-status badge-public">
-                    PUBLIC
-                </span>
-</div>
-<div class="tech-subtitle">
-                PyTorch / Streamlit / Scikit-learn • Explainable Deep Learning
+            <div class="project-actions">
+            <a class="project-action primary-action" href="https://pgpilot-finder.vercel.app" target="_blank" rel="noopener noreferrer"
+               aria-label="Live Demo — PGPilot">
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo
+            </a>
             </div>
-<p class="project-desc">
-                Six-class oral disease image classification research system
-                combining ConvNeXt-Tiny with conditional DINOv2-SVM specialist
-                consultation, uncertainty-based referral, adaptive prediction
-                routing, and Grad-CAM explainability through an interactive
-                Streamlit application.
-            </p>
+        </div>
+    </article>
+
+    <!-- StudySpotVIT -->
+    <article class="project-card">
+        <div class="project-content">
+            <div class="card-top">
+                <h3 class="project-title">StudySpotVIT</h3>
+                <span class="badge-status badge-paper">PAPER</span>
+            </div>
+            <div class="tech-subtitle">Android / ESP32 • Published</div>
+            <p class="project-desc">IoT-based smart library seat recommendation framework with real-time noise monitoring, Firebase sync, live availability maps, and automated reservation alerts.</p>
+        </div>
+        <div class="project-bottom">
+            <div class="project-tags">
+            <span class="project-tag">Android</span>
+            <span class="project-tag">Java</span>
+            <span class="project-tag">Firebase</span>
+            <span class="project-tag">ESP32</span>
+            </div>
+            <div class="project-actions">
+            <a class="project-action primary-action" href="https://ieeexplore.ieee.org/document/11452518" target="_blank" rel="noopener noreferrer"
+               aria-label="Read Paper — StudySpotVIT">
+                <i class="fas fa-file-lines" aria-hidden="true"></i> Read Paper
+            </a>
+            </div>
+        </div>
+    </article>
+
+    <!-- Intelligent Passenger-Centric Smart Shuttle -->
+    <article class="project-card">
+        <div class="project-content">
+            <div class="card-top">
+                <h3 class="project-title">Intelligent Passenger-Centric Smart Shuttle</h3>
+                <span class="badge-status badge-patent">PATENT</span>
+            </div>
+            <div class="tech-subtitle">Flutter / ESP32 / GPS</div>
+            <p class="project-desc">An intelligent IoT-based passenger-centric shuttle recommendation system that combines real-time GPS tracking, LSTM/GRU-based ETA prediction, and hardware-free occupancy inference using vehicle movement patterns. Features an Explainable Prescriptive Arbitration (EPA) engine that evaluates boarding probability, waiting time, and walking cost to recommend whether passengers should Board, Wait, or Walk, with real-time synchronization through Firebase and a Flutter mobile application.</p>
+        </div>
+        <div class="project-bottom">
+            <div class="project-tags">
+            <span class="project-tag">Flutter</span>
+            <span class="project-tag">Dart</span>
+            <span class="project-tag">ESP32</span>
+            <span class="project-tag">GPS/GNSS</span>
+            <span class="project-tag">Firebase</span>
+            <span class="project-tag">LSTM / GRU</span>
+            </div>
+            <div class="project-actions">
+            <a class="project-action primary-action" href="https://github.com/AAQUIL-16/Shuttle_Recommendation" target="_blank" rel="noopener noreferrer"
+               aria-label="GitHub — Intelligent Passenger-Centric Smart Shuttle">
+                <i class="fab fa-github" aria-hidden="true"></i> GitHub
+            </a>
+            </div>
+        </div>
+    </article>
+
+    <!-- OralSense AI -->
+    <article class="project-card">
+        <div class="project-content">
+            <div class="card-top">
+                <h3 class="project-title">OralSense AI</h3>
+                <span class="badge-status badge-public">PUBLIC</span>
+            </div>
+            <div class="tech-subtitle">PyTorch / Streamlit / Scikit-learn • Explainable Deep Learning</div>
+            <p class="project-desc">Six-class oral disease image classification research system combining ConvNeXt-Tiny with conditional DINOv2-SVM specialist consultation, uncertainty-based referral, adaptive prediction routing, and Grad-CAM explainability through an interactive Streamlit application.</p>
+        </div>
+        <div class="project-bottom">
+            <div class="project-tags">
+            <span class="project-tag">ConvNeXt-Tiny</span>
+            <span class="project-tag">DINOv2-SVM</span>
+            <span class="project-tag">Grad-CAM</span>
+            <span class="project-tag">Explainable AI</span>
+            <span class="project-tag">Streamlit</span>
+            <span class="project-tag">Uncertainty Estimation</span>
+            </div>
+            <div class="project-actions">
+            <a class="project-action primary-action" href="https://github.com/AAQUIL-16/OralSense-AI" target="_blank" rel="noopener noreferrer"
+               aria-label="GitHub — OralSense AI">
+                <i class="fab fa-github" aria-hidden="true"></i> GitHub
+            </a>
+            </div>
+        </div>
+    </article>
+
+    <!-- Biometric Control -->
+    <article class="project-card">
+        <div class="project-content">
+            <div class="card-top">
+                <h3 class="project-title">Biometric Control</h3>
+                <span class="badge-status badge-patent">PATENT</span>
+            </div>
+            <div class="tech-subtitle">Embedded / Computer Vision</div>
+            <p class="project-desc">Secure biometric trust-based authentication system for projector devices in shared environments featuring real-time facial recognition and anti-spoofing logic.</p>
+        </div>
+        <div class="project-bottom">
+            <div class="project-tags">
+            <span class="project-tag">Computer Vision</span>
+            <span class="project-tag">Biometrics</span>
+            <span class="project-tag">Embedded C</span>
+            </div>
+            <div class="project-actions">
+            <span class="project-link-note">Project link not listed</span>
+            </div>
+        </div>
+    </article>
+
+    <!-- VitSecureDrive -->
+    <article class="project-card">
+        <div class="project-content">
+            <div class="card-top">
+                <h3 class="project-title">VitSecureDrive</h3>
+                <span class="badge-status badge-public">PUBLIC</span>
+            </div>
+            <div class="tech-subtitle">Flask / Python • Security</div>
+            <p class="project-desc">Encrypted cloud storage solution featuring malware detection with ClamAV, hybrid AES-GCM and RSA encryption, integrated with Google Drive API.</p>
+        </div>
+        <div class="project-bottom">
+            <div class="project-tags">
+            <span class="project-tag">Flask</span>
+            <span class="project-tag">Python</span>
+            <span class="project-tag">AES/RSA</span>
+            <span class="project-tag">ClamAV</span>
+            </div>
+            <div class="project-actions">
+            <a class="project-action primary-action" href="https://github.com/AAQUIL-16/VitSecureDrive" target="_blank" rel="noopener noreferrer"
+               aria-label="GitHub — VitSecureDrive">
+                <i class="fab fa-github" aria-hidden="true"></i> GitHub
+            </a>
+            </div>
+        </div>
+    </article>
+
+    <!-- Liver Cancer ML -->
+    <article class="project-card">
+        <div class="project-content">
+            <div class="card-top">
+                <h3 class="project-title">Liver Cancer ML</h3>
+                <span class="badge-status badge-public">PUBLIC</span>
+            </div>
+            <div class="tech-subtitle">TensorFlow / Flask • Deep Learning</div>
+            <p class="project-desc">Multiclass liver disease detection model using DenseNet121 and Grad-CAM explainable AI visualizations for real-time MRI medical classification.</p>
+        </div>
+        <div class="project-bottom">
+            <div class="project-tags">
+            <span class="project-tag">DenseNet121</span>
+            <span class="project-tag">TensorFlow</span>
+            <span class="project-tag">Grad-CAM</span>
+            <span class="project-tag">Flask</span>
+            </div>
+            <div class="project-actions">
+            <a class="project-action primary-action" href="https://github.com/AAQUIL-16/Deep_Learning_project.git" target="_blank" rel="noopener noreferrer"
+               aria-label="GitHub — Liver Cancer ML">
+                <i class="fab fa-github" aria-hidden="true"></i> GitHub
+            </a>
+            </div>
+        </div>
+    </article>
+
+    <!-- StudySpotVIT-Self_Learned -->
+    <article class="project-card">
+        <div class="project-content">
+            <div class="card-top">
+                <h3 class="project-title">StudySpotVIT-Self_Learned</h3>
+                <span class="badge-status badge-patent">PATENT</span>
+            </div>
+            <div class="tech-subtitle">Android / ESP32 • Published</div>
+            <p class="project-desc">A self-learning IoT-based smart library seat recommendation system that monitors seat occupancy and persistent noise in real time, learns user preferences using edge reinforcement learning, synchronizes data through Firebase, and provides intelligent seat recommendation and automated reservation management via a mobile application.</p>
+        </div>
+        <div class="project-bottom">
+            <div class="project-tags">
+            <span class="project-tag">Android</span>
+            <span class="project-tag">Java</span>
+            <span class="project-tag">Firebase</span>
+            <span class="project-tag">ESP32</span>
+            </div>
+            <div class="project-actions">
+            <a class="project-action primary-action" href="https://github.com/AAQUIL-16/Library-Seat-Recommendation-System" target="_blank" rel="noopener noreferrer"
+               aria-label="GitHub — StudySpotVIT-Self_Learned">
+                <i class="fab fa-github" aria-hidden="true"></i> GitHub
+            </a>
+            </div>
+        </div>
+    </article>
+
+    <!-- VIT Lost &amp; Found Hub -->
+    <article class="project-card">
+        <div class="project-content">
+            <div class="card-top">
+                <h3 class="project-title">VIT Lost &amp; Found Hub</h3>
+                <span class="badge-status badge-public">PUBLIC</span>
+            </div>
+            <div class="tech-subtitle">Android • Campus Application</div>
+            <p class="project-desc">Android application developed for the VIT campus to provide a centralized platform for students to report, search, and recover lost and found belongings.</p>
+        </div>
+        <div class="project-bottom">
+            <div class="project-tags">
+            <span class="project-tag">Android</span>
+            <span class="project-tag">Java</span>
+            <span class="project-tag">Campus App</span>
+            </div>
+            <div class="project-actions">
+            <a class="project-action primary-action" href="https://github.com/AAQUIL-16/VIT-Lost-Found-HUB-Project" target="_blank" rel="noopener noreferrer"
+               aria-label="GitHub — VIT Lost &amp; Found Hub">
+                <i class="fab fa-github" aria-hidden="true"></i> GitHub
+            </a>
+            </div>
+        </div>
+    </article>
+
+    <!-- PhotoEnhance AI -->
+    <article class="project-card">
+        <div class="project-content">
+            <div class="card-top">
+                <h3 class="project-title">PhotoEnhance AI</h3>
+                <span class="badge-status badge-public">LIVE</span>
+            </div>
+            <div class="tech-subtitle">React / TypeScript • AI / Computer Vision</div>
+            <p class="project-desc">Privacy-focused browser-based AI image enhancement integrating Real-ESRGAN, RetinaFace, GFPGAN and ParseNet for image upscaling and face restoration. Supports single and batch image processing with WebGPU inference directly on the user&#x27;s device.</p>
+        </div>
+        <div class="project-bottom">
+            <div class="project-tags">
+            <span class="project-tag">React</span>
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">ONNX Runtime</span>
+            <span class="project-tag">WebGPU</span>
+            <span class="project-tag">Supabase</span>
+            <span class="project-tag">Cloudflare</span>
+            </div>
+            <div class="project-actions">
+            <!-- Replace the two placeholder URLs with your project links. -->
+            <a class="project-action primary-action" href="https://ai-photo-enhancer-2ff.pages.dev/" target="_blank" rel="noopener noreferrer"
+               aria-label="Live Demo — PhotoEnhance AI">
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo
+            </a>
+            <a class="project-action" href="https://github.com/Divyasri-M-2006/ai-photo-enhancer" target="_blank" rel="noopener noreferrer"
+               aria-label="GitHub — PhotoEnhance AI">
+                <i class="fab fa-github" aria-hidden="true"></i> GitHub
+            </a>
+            </div>
+        </div>
+    </article>
+
 </div>
-<div class="project-tags">
-<span class="project-tag">ConvNeXt-Tiny</span>
-<span class="project-tag">DINOv2-SVM</span>
-<span class="project-tag">Grad-CAM</span>
-<span class="project-tag">Explainable AI</span>
-<span class="project-tag">Streamlit</span>
-<span class="project-tag">Uncertainty Estimation</span>
-</div>
-<span class="project-cta">Explore project ↗</span></div>
-</a>
-<!-- PROJECT 3 -->
-<div class="project-card">
-<div>
-<div class="card-top">
-<div class="project-title">
-                        Biometric Control
-                    </div>
-<span class="badge-status badge-patent">
-                        PATENT
-                    </span>
-</div>
-<div class="tech-subtitle">
-                    Embedded / Computer Vision
-                </div>
-<p class="project-desc">
-                    Secure biometric trust-based authentication system for projector devices in shared environments featuring real-time facial recognition and anti-spoofing logic.
-                </p>
-</div>
-<div class="project-tags">
-<span class="project-tag">Computer Vision</span>
-<span class="project-tag">Biometrics</span>
-<span class="project-tag">Embedded C</span>
-</div>
-</div>
-<!-- PROJECT 4 -->
-<a class="project-link" href="https://github.com/AAQUIL-16/VitSecureDrive" rel="noopener noreferrer" target="_blank">
-<div class="project-card">
-<div>
-<div class="card-top">
-<div class="project-title">
-                            VitSecureDrive
-                        </div>
-<span class="badge-status badge-public">
-                            PUBLIC
-                        </span>
-</div>
-<div class="tech-subtitle">
-                        Flask / Python • Security
-                    </div>
-<p class="project-desc">
-                        Encrypted cloud storage solution featuring malware detection with ClamAV, hybrid AES-GCM and RSA encryption, integrated with Google Drive API.
-                    </p>
-</div>
-<div class="project-tags">
-<span class="project-tag">Flask</span>
-<span class="project-tag">Python</span>
-<span class="project-tag">AES/RSA</span>
-<span class="project-tag">ClamAV</span>
-</div>
-<span class="project-cta">Explore project ↗</span></div>
-</a>
-<!-- PROJECT 5 -->
-<a class="project-link" href="https://github.com/AAQUIL-16/Deep_Learning_project.git" rel="noopener noreferrer" target="_blank">
-<div class="project-card">
-<div>
-<div class="card-top">
-<div class="project-title">
-                            Liver Cancer ML
-                        </div>
-<span class="badge-status badge-public">
-                            PUBLIC
-                        </span>
-</div>
-<div class="tech-subtitle">
-                        TensorFlow / Flask • Deep Learning
-                    </div>
-<p class="project-desc">
-                        Multiclass liver disease detection model using DenseNet121 and Grad-CAM explainable AI visualizations for real-time MRI medical classification.
-                    </p>
-</div>
-<div class="project-tags">
-<span class="project-tag">DenseNet121</span>
-<span class="project-tag">TensorFlow</span>
-<span class="project-tag">Grad-CAM</span>
-<span class="project-tag">Flask</span>
-</div>
-<span class="project-cta">Explore project ↗</span></div>
-</a>
-<!-- PROJECT 6 -->
-<a class="project-link" href="https://github.com/AAQUIL-16/Library-Seat-Recommendation-System" rel="noopener noreferrer" target="_blank">
-<div class="project-card">
-<div>
-<div class="card-top">
-<div class="project-title">
-                            StudySpotVIT-Self_Learned
-                        </div>
-<span class="badge-status badge-patent">
-                            PATENT
-                        </span>
-</div>
-<div class="tech-subtitle">
-                        Android / ESP32 • Published
-                    </div>
-<p class="project-desc">
-                        A self-learning IoT-based smart library seat recommendation system that monitors seat occupancy and persistent noise in real time, learns user preferences using edge reinforcement learning, synchronizes data through Firebase, and provides intelligent seat recommendation and automated reservation management via a mobile application.
-                    </p>
-</div>
-<div class="project-tags">
-<span class="project-tag">Android</span>
-<span class="project-tag">Java</span>
-<span class="project-tag">Firebase</span>
-<span class="project-tag">ESP32</span>
-</div>
-<span class="project-cta">Explore project ↗</span></div>
-</a>
-<!-- PROJECT 7: VIT LOST & FOUND HUB -->
-<a class="project-link" href="https://github.com/AAQUIL-16/VIT-Lost-Found-HUB-Project" rel="noopener noreferrer" target="_blank">
-<div class="project-card">
-<div>
-<div class="card-top">
-<div class="project-title">
-                            VIT Lost &amp; Found Hub
-                        </div>
-<span class="badge-status badge-public">
-                            PUBLIC
-                        </span>
-</div>
-<div class="tech-subtitle">
-                        Android • Campus Application
-                    </div>
-<p class="project-desc">
-                        Android application developed for the VIT campus to provide a centralized platform for students to report, search, and recover lost and found belongings.
-                    </p>
-</div>
-<div class="project-tags">
-<span class="project-tag">Android</span>
-<span class="project-tag">Java</span>
-<span class="project-tag">Campus App</span>
-</div>
-<span class="project-cta">Explore project ↗</span></div>
-</a>
-</div>
-</section>
+
 <section aria-labelledby="design-title"
          class="design-card" id="design">
 
@@ -1532,5 +1807,16 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}body{padding:24px 24px 0;bac
     <a href="#top">Back to top ↑</a>
 </footer>
 
-</section>
+</div>
+<script>
+    // Prevent unfinished project URLs from navigating until replaced.
+    document.querySelectorAll('.project-action[href^="PASTE_"]').forEach(function (link) {
+        link.setAttribute('aria-disabled', 'true');
+        link.title = 'Project link coming soon';
+        link.addEventListener('click', function (event) {
+            event.preventDefault();
+        });
+    });
+</script>
+</body>
 </html>
